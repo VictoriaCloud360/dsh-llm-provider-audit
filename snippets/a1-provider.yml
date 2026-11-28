@@ -1,0 +1,31 @@
+# Proveedor a1 (a1_token) — bloque canónico
+#
+# TokenRouter, endpoint OpenAI-compatible (/chat/completions).
+# Dos modelos gratuitos verificados (HTTP 200 en listing y en chat):
+#   - deepseek/deepseek-v4.1-flash-1017-free
+#   - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+#
+# Sangría: 6 espacios para la clave del proveedor, 8 para campos, 10 para "- id:", 12 para "name:".
+# Va DENTRO de la entrada "- id: llm-pi-ai", bajo "config: providers:".
+#
+# Ojo: "api" DEBE ser openai-completions. Con openai-responses, TokenRouter
+# responde 400 json_parse_error en todos los modelos aunque la clave sea válida.
+
+      a1:
+        displayName: a1_token
+        apiKeyEnv: A1_API_KEY
+        api: openai-completions
+        baseURL: https://api.tokenrouter.com/v1
+        models:
+          - id: deepseek/deepseek-v4.1-flash-1017-free
+            name: deepseek/deepseek-v4.1-flash-1017-free
+          - id: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+            name: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+
+# Modelo por defecto de cada sesión nueva (entrada de nivel superior):
+#
+# - id: agent-default-model
+#   name: "@deepseek-ai/dsh-agent-default-model"
+#   config:
+#     provider: a1
+#     model: deepseek/deepseek-v4.1-flash-1017-free

@@ -51,6 +51,12 @@ node scripts/audit.mjs --profile "$env:USERPROFILE\.dsh\profiles\desktop" --json
 node scripts/apply.mjs --profile "$env:USERPROFILE\.dsh\profiles\desktop" --plan plan.json  # aplica, con backup
 ```
 
+### Replicar una configuración concreta en otro equipo
+
+[`PROMPT.md`](PROMPT.md) es un mensaje listo para pegar en una sesión nueva del otro equipo: instala la habilidad, verifica la credencial, aplica el proveedor `a1` con sus 2 modelos gratuitos como default, reinicia, verifica contra la API y recién entonces limpia el resto.
+
+[`snippets/a1-provider.yml`](snippets/a1-provider.yml) es el bloque YAML canónico de ese proveedor, con las sangrías exactas y la advertencia sobre `api: openai-completions`.
+
 Salida de ejemplo:
 
 ```
